@@ -24,3 +24,8 @@
 - `res.ok` is checked because fetch does not throw on 4xx/5xx; errors are human-readable for the UI.
 - Every call accepts an AbortSignal, useEffect cleanup can cancel stale requests.
 - Response types are described with interfaces; no runtime validation (out of scope for this task).
+
+
+## 2026-12-14 — useLocalStorage hook
+- Options (AI): usage localStorage implemented as reusable custom hook.
+- Choice: custom hook with the same API as useState — persistence logic in one place and testable with renderHook.
