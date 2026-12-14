@@ -15,3 +15,12 @@
 - On fetchError the last known weather is kept, so the user still sees data alongside the error.
 - Item id = coordinates + units, so the same city in metric and imperial are separate entries and exact duplicates are ignored.
 
+
+## 2026-12-14 — API client
+- Options (AI): fetch inside components vs a separate API module.
+- Choice: separate module `api/weather.ts` — components stay simple, and tests mock `fetch` in one place.
+- Open-Meteo, no key: geocoding (city -> coordinates), then forecast with `current` fields.
+- Units: imperial adds fahrenheit + mph params.
+- `res.ok` is checked because fetch does not throw on 4xx/5xx; errors are human-readable for the UI.
+- Every call accepts an AbortSignal, useEffect cleanup can cancel stale requests.
+- Response types are described with interfaces; no runtime validation (out of scope for this task).
