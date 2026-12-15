@@ -1,4 +1,4 @@
-import "./App.css";
+import styles from "./App.module.css";
 import { useEffect, useState, useCallback } from "react";
 import { useLocalStorage } from "./hooks/useLocalStorage";
 import { locationsReducer, type LocationsAction } from "./state/locationsReducer";
@@ -81,16 +81,20 @@ function App() {
   }, [query, units]);
 
   return (
-    <main>
-      <h1>Weather app</h1>
+    <main className={styles.app}>
+      <h1 className={styles.title}>Weather app</h1>
       <SearchBar onSearch={handleSearch} units={units} onUnitsChange={handleUnitsChange} />
 
-      {status === "loading" && <p>Loading...</p>}
-      {status === "error" && <p role="alert">{error}</p>}
+      {status === "loading" && <p className={styles.status}>Loading...</p>}
+      {status === "error" && (
+        <p className={`${styles.status} ${styles.error}`} role="alert">
+          {error}
+        </p>
+      )}
       {status === "success" && city && weather && (
         <WeatherCard name={city.name} weather={weather} units={units} onSave={handleSave} />
       )}
-      <pre>{JSON.stringify(locations, null, 2)}</pre>
+      <pre className={styles.savedLocations}>{JSON.stringify(locations, null, 2)}</pre>
     </main>
   );
 }

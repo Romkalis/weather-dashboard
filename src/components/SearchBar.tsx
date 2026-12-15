@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent, type ChangeEvent } from "react";
 import type { Units } from "../types";
+import styles from "./SearchBar.module.css";
 
 type SearchBarProps = {
   onSearch: (city: string) => void;
@@ -30,17 +31,23 @@ const SearchBar = ({ onSearch, units, onUnitsChange }: SearchBarProps) => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className={styles.form} onSubmit={handleSubmit}>
       <input
+        className={styles.input}
         onChange={(e) => setInputText(e.target.value)}
         type="text"
         placeholder="Enter a place..."
         value={inputText}
         aria-label="City"
       />
-      {error && <span>{error}</span>}
-      <button>Search</button>
-      <select value={units} onChange={handleUnitsChange} aria-label="Units">
+      {error && <span className={styles.error}>{error}</span>}
+      <button className={styles.button}>Search</button>
+      <select
+        className={styles.units}
+        value={units}
+        onChange={handleUnitsChange}
+        aria-label="Units"
+      >
         <option value="metric">°C - Celsius</option>
         <option value="imperial">°F - Faringheit</option>
       </select>

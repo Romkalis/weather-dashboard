@@ -1,4 +1,5 @@
 import type { Units, Weather } from "../types";
+import styles from "./WeatherCard.module.css";
 
 type WeatherCardProps = {
   name: string;
@@ -12,16 +13,16 @@ const WeatherCard = ({ name, weather, units, onSave }: WeatherCardProps) => {
   const windUnit = units === "metric" ? "km/h" : "mp/h";
 
   return (
-    <article>
-      <h2>{name}</h2>
-      <p>
+    <article className={styles.card}>
+      <h2 className={styles.name}>{name}</h2>
+      <p className={styles.detail}>
         Temperature: {Math.round(weather.temperature)}
         {tempUnit}
       </p>
-      <p>
+      <p className={styles.detail}>
         Wind: {Math.round(weather.windSpeed)} {windUnit}
       </p>
-      <button type="button" onClick={onSave}>
+      <button className={styles.saveButton} type="button" onClick={onSave}>
         Save location
       </button>
     </article>
