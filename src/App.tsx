@@ -1,8 +1,10 @@
 import "./App.css";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
+import { useLocalStorage } from "./hooks/useLocalStorage";
+import { locationsReducer, type LocationsAction } from "./state/locationsReducer";
 import SearchBar from "./components/SearchBar";
 import { fetchWeather, searchCity, type City } from "./api/weather";
-import type { Status, Units, Weather } from "./types";
+import type { SavedLocation, Status, Units, Weather } from "./types";
 import WeatherCard from "./components/WeatherCard";
 
 function App() {
@@ -12,6 +14,12 @@ function App() {
   const [error, setError] = useState("");
   const [city, setCity] = useState<City | null>(null);
   const [weather, setWeather] = useState<Weather | null>(null);
+  const [locations, setLocations] = useLocalStorage<SavedLocation[]>("saved-locations", []);
+
+  const dispatch = useCallback(
+    (action: LocationsAction) => setLocations((prev) => locationsReducer(prev, action)),
+    [setLocations],
+  );
 
   const handleSearch = (newQuery: string) => {
     setQuery(newQuery);
@@ -25,6 +33,22 @@ function App() {
       setStatus("loading");
       setError("");
     }
+  };
+
+  const handleSave = () => {
+    if (!city || !weather) return;
+    dispatch({
+      type: "add",
+      location: {
+        id: `${city.latitude},${city.longitude},${units}`,
+        name: city.name,
+        latitude: city.latitude,
+        longitude: city.longitude,
+        units,
+        weather,
+        status: "success",
+      },
+    });
   };
 
   useEffect(() => {
@@ -64,13 +88,9 @@ function App() {
       {status === "loading" && <p>Loading...</p>}
       {status === "error" && <p role="alert">{error}</p>}
       {status === "success" && city && weather && (
-        <WeatherCard
-          name={city.name}
-          weather={weather}
-          units={units}
-          onSave={() => console.log("save", city.name)}
-        />
+        <WeatherCard name={city.name} weather={weather} units={units} onSave={handleSave} />
       )}
+      <pre>{JSON.stringify(locations, null, 2)}</pre>
     </main>
   );
 }

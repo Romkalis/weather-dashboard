@@ -51,3 +51,9 @@
 - Visualization: gets name, weather, units and onSave via props, no state, no API calls.
 - Unit labels (°C/°F, km/h/mph) are computed once at the top instead of repeating ternaries in JSX.
 - Save is reported up via `onSave`, will be next step.
+
+## 2026-12-15 — Saving locations
+- Options (AI): useReducer + an effect that syncs its state into useLocalStorage vs applying the reducer inside the hook's setter.
+- Choice: `dispatch = action => setLocations(prev => locationsReducer(prev, action))` — one source of truth, no sync effect (avoids set-state-in-effect), the reducer stays pure and tested.
+- `useCallback` keeps `dispatch` stable between renders, so it can be used in effect dependencies later.
+- A saved item stores units and the weather from the search; id = coordinates + units, duplicates are ignored by the reducer.
