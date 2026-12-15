@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import SearchBar from "./components/SearchBar";
 import { fetchWeather, searchCity, type City } from "./api/weather";
 import type { Status, Units, Weather } from "./types";
+import WeatherCard from "./components/WeatherCard";
 
 function App() {
   const [units, setUnits] = useState<Units>("metric");
@@ -63,10 +64,12 @@ function App() {
       {status === "loading" && <p>Loading...</p>}
       {status === "error" && <p role="alert">{error}</p>}
       {status === "success" && city && weather && (
-        <p>
-          {city.name}: {Math.round(weather.temperature)}
-          {units === "metric" ? "°C" : "°F"}
-        </p>
+        <WeatherCard
+          name={city.name}
+          weather={weather}
+          units={units}
+          onSave={() => console.log("save", city.name)}
+        />
       )}
     </main>
   );

@@ -46,3 +46,8 @@
 - Cleanup calls `controller.abort()`: a stale request can't overwrite a newer result, and there are no updates after unmount.
 - Aborted requests are ignored in catch (`signal.aborted`), so the UI and console stay clean.
 - `err` is `unknown` in catch; `instanceof Error` check before reading `message`.
+
+## 2026-12-15 — WeatherCard
+- Visualization: gets name, weather, units and onSave via props, no state, no API calls.
+- Unit labels (°C/°F, km/h/mph) are computed once at the top instead of repeating ternaries in JSX.
+- Save is reported up via `onSave`, will be next step.
