@@ -40,8 +40,9 @@ const SearchBar = ({ onSearch, units, onUnitsChange }: SearchBarProps) => {
       />
       {error && <span>{error}</span>}
       <button>Search</button>
-      <select onChange={handleUnitsChange} name="units" value={units} aria-label="Units">
-        <option value=""></option>
+      <select value={units} onChange={handleUnitsChange} aria-label="Units">
+        <option value="metric">°C - Celsius</option>
+        <option value="imperial">°F - Faringheit</option>
       </select>
     </form>
   );

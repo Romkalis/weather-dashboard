@@ -29,3 +29,20 @@
 ## 2026-12-14 — useLocalStorage hook
 - Options (AI): usage localStorage implemented as reusable custom hook.
 - Choice: custom hook with the same API as useState — persistence logic in one place and testable with renderHook.
+
+## 2026-12-15 — SearchBar
+- Controlled input: the text lives in local useState; the input always shows the state value.
+- Options (AI): keep units state inside SearchBar vs lift it to App. Choice: App owns units — they are also needed for the API request and for saving a location. SearchBar only shows the value and reports changes via `onUnitsChange`.
+- SearchBar knows nothing about the API: on submit it trims the text and calls `onSearch(city)`; App decides what to do.
+- Empty input shows a validation message and returns early, so no empty request is sent.
+- `e.target.value` from the select is a string, cast to `Units` — safe because the values come only from our own options.
+- Event types: `SubmitEvent<HTMLFormElement>` from React (FormEvent is deprecated in React 19 types); the DOM `SubmitEvent` is a different type.
+
+
+## 2026-12-15 — Search with useEffect
+- Options (AI): fetch directly in the submit handler vs a useEffect on [query, units]. Choice: useEffect — changing units refetches automatically, and cleanup can cancel stale requests.
+- Loading/error state is set in event handlers (search, units change).
+- Units change sets loading only when there is a query, otherwise loading would never end.
+- Cleanup calls `controller.abort()`: a stale request can't overwrite a newer result, and there are no updates after unmount.
+- Aborted requests are ignored in catch (`signal.aborted`), so the UI and console stay clean.
+- `err` is `unknown` in catch; `instanceof Error` check before reading `message`.
