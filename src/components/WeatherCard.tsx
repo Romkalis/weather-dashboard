@@ -10,7 +10,7 @@ type WeatherCardProps = {
 
 const WeatherCard = ({ name, weather, units, onSave }: WeatherCardProps) => {
   const tempUnit = units === "metric" ? "°C" : "°F";
-  const windUnit = units === "metric" ? "km/h" : "mp/h";
+  const windUnit = units === "metric" ? "km/h" : "mph";
 
   return (
     <article className={styles.card}>

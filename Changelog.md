@@ -83,3 +83,11 @@
 
 ## 2026-12-16 — Styles for the saved list
 - CSS Modules with the same design tokens as WeatherCard and SearchBar; each item is a small card, actions on the right, stacked on narrow screens. Disabled Refresh is dimmed.
+
+## 2026-12-16 — Component tests
+- Options (AI): many detailed tests with advanced RTL helpers vs a small set of simple behavior tests. Choice: simple tests I can explain — render, screen queries, userEvent, vi.fn, vi.stubGlobal for fetch.
+- App tests go through the whole flow (search, not found, empty input, save/remove) and cover SearchBar, WeatherCard, SavedLocations and the API module.
+- Regression test for the review bug: searching the same city twice doesn't hang on "Loading...".
+- SavedLocationItem tests: shows city and weather, Remove/Refresh dispatch the right actions.
+- fetch is always mocked, no real network. Coverage folder added to .gitignore.
+- Fixed UI typos: "mph", "Fahrenheit".

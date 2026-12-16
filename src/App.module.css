@@ -29,21 +29,3 @@
   background: var(--color-error-surface);
   color: var(--color-error);
 }
-
-.savedLocations {
-  overflow: auto;
-  margin: var(--space-lg) 0 0;
-  padding: var(--space-md) var(--space-lg);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface-glass-muted);
-  color: var(--color-muted);
-  font:
-    0.82rem/1.6 ui-monospace,
-    SFMono-Regular,
-    Consolas,
-    monospace;
-  text-align: left;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}

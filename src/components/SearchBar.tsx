@@ -49,7 +49,7 @@ const SearchBar = ({ onSearch, units, onUnitsChange }: SearchBarProps) => {
         aria-label="Units"
       >
         <option value="metric">°C - Celsius</option>
-        <option value="imperial">°F - Faringheit</option>
+        <option value="imperial">°F - Fahrenheit</option>
       </select>
     </form>
   );
