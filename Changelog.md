@@ -57,3 +57,9 @@
 - Choice: `dispatch = action => setLocations(prev => locationsReducer(prev, action))` — one source of truth, no sync effect (avoids set-state-in-effect), the reducer stays pure and tested.
 - `useCallback` keeps `dispatch` stable between renders, so it can be used in effect dependencies later.
 - A saved item stores units and the weather from the search; id = coordinates + units, duplicates are ignored by the reducer.
+
+## 2026-12-16 — Fix: endless loading on repeated search
+- Bug (found in review): submitting the same city twice set status to "loading", but `setQuery` with the same string didn't change state, so the effect didn't re-run and "Loading..." stayed forever.
+- Options (AI): a `searchId` counter in the effect deps vs storing the query as an object.
+- Choice: query as an object `{ city }` — every submit creates a new object, React compares state with `Object.is`, so the effect always re-runs. One state instead of two; a comment in code explains why it is an object.
+- Saved locations are not used as a cache for search: a repeated search should fetch fresh data.

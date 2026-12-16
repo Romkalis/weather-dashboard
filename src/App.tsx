@@ -7,9 +7,13 @@ import { fetchWeather, searchCity, type City } from "./api/weather";
 import type { SavedLocation, Status, Units, Weather } from "./types";
 import WeatherCard from "./components/WeatherCard";
 
+type QueryType = {
+  city: string;
+};
+
 function App() {
   const [units, setUnits] = useState<Units>("metric");
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState<QueryType>({ city: "" }); // i used an object, because as primitive -, if we input city twice - we can get "loading" insted result (because of dependencies in useEffect)
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [city, setCity] = useState<City | null>(null);
@@ -22,7 +26,7 @@ function App() {
   );
 
   const handleSearch = (newQuery: string) => {
-    setQuery(newQuery);
+    setQuery({ city: newQuery });
     setStatus("loading");
     setError("");
   };
@@ -58,7 +62,7 @@ function App() {
 
     async function load() {
       try {
-        const foundCity = await searchCity(query, controller.signal);
+        const foundCity = await searchCity(query.city, controller.signal);
         const foundWeather = await fetchWeather(
           foundCity.latitude,
           foundCity.longitude,
