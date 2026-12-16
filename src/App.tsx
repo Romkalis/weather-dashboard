@@ -6,6 +6,7 @@ import SearchBar from "./components/SearchBar";
 import { fetchWeather, searchCity, type City } from "./api/weather";
 import type { SavedLocation, Status, Units, Weather } from "./types";
 import WeatherCard from "./components/WeatherCard";
+import { SavedLocations } from "./components/SavedLocations";
 
 type QueryType = {
   city: string;
@@ -13,7 +14,7 @@ type QueryType = {
 
 function App() {
   const [units, setUnits] = useState<Units>("metric");
-  const [query, setQuery] = useState<QueryType>({ city: "" }); // i used an object, because as primitive -, if we input city twice - we can get "loading" insted result (because of dependencies in useEffect)
+  const [query, setQuery] = useState<QueryType | null>(null); // i used an object, because as primitive -, if we input city twice - we can get "loading" insted result (because of dependencies in useEffect)
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [city, setCity] = useState<City | null>(null);
@@ -98,7 +99,7 @@ function App() {
       {status === "success" && city && weather && (
         <WeatherCard name={city.name} weather={weather} units={units} onSave={handleSave} />
       )}
-      <pre className={styles.savedLocations}>{JSON.stringify(locations, null, 2)}</pre>
+      {locations.length > 0 && <SavedLocations locations={locations} dispatch={dispatch} />}
     </main>
   );
 }

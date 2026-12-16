@@ -63,3 +63,23 @@
 - Options (AI): a `searchId` counter in the effect deps vs storing the query as an object.
 - Choice: query as an object `{ city }` — every submit creates a new object, React compares state with `Object.is`, so the effect always re-runs. One state instead of two; a comment in code explains why it is an object.
 - Saved locations are not used as a cache for search: a repeated search should fetch fresh data.
+
+
+## 2026-12-16 — Fix: error on page load (empty search)
+- After switching query to an object, the initial `{ city: "" }` was always truthy, so the effect ran on mount with an empty city and showed an error before the user searched anything. Changing units on an empty page also started a request.
+- Fix: initial query is `null` (`QueryType | null`); `if (!query)` works again in the effect and in the units handler.
+- Lesson: an object in state is always truthy — check the value inside, or use `null` for "no value yet".
+
+
+## 2026-12-16 — Saved locations list, remove and per-item refetch
+- SavedLocations renders the list; each item is its own component (SavedLocationItem) because it needs its own useEffect, and hooks can't be called inside map.
+- App holds the data (lifted state): WeatherCard adds, the list shows/removes/refreshes; children only call `dispatch`.
+- Remove dispatches `remove`; Refresh dispatches `fetchStart`, which sets the item to "loading".
+- Options (AI): fetch in the Refresh click handler vs an effect per item that reacts to status "loading". Choice: effect — the click only asks for fresh data, the effect syncs with the network and has cleanup.
+- No duplicate requests: Refresh is disabled while loading. Abort in cleanup: removing an item during loading cancels the request, no updates after unmount.
+- Effect deps are the item's fields, not the whole object, so changes to other items don't re-run it; `dispatch` is stable thanks to useCallback.
+- Refresh updates the item itself (its own weather/status/error), not the main search card: each saved location is independent.
+- An AI edit while adding styles cut off the end of the effect (cleanup and deps); Vite showed a parse error, the file was rewritten and re-checked.
+
+## 2026-12-16 — Styles for the saved list
+- CSS Modules with the same design tokens as WeatherCard and SearchBar; each item is a small card, actions on the right, stacked on narrow screens. Disabled Refresh is dimmed.
