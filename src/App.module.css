@@ -1,0 +1,31 @@
+.app {
+  width: min(calc(100% - var(--page-gutter) * 2), var(--page-width));
+  margin: 0 auto;
+  padding: var(--space-page-top) 0 var(--space-xl);
+}
+
+.title {
+  margin: 0 0 var(--space-xl);
+  color: var(--color-heading);
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 750;
+  letter-spacing: -0.065em;
+  line-height: 1;
+  text-align: center;
+}
+
+.status {
+  margin: var(--space-md) 0 0;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-glass-soft);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.error {
+  border-color: var(--color-error-border);
+  background: var(--color-error-surface);
+  color: var(--color-error);
+}

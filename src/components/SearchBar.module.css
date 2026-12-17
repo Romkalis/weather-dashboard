@@ -1,0 +1,82 @@
+.form {
+  display: grid;
+  grid-template-areas: "input button units" "error error error";
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-glass);
+  box-shadow: var(--shadow-soft);
+}
+
+.input,
+.units {
+  min-width: 0;
+  height: var(--control-height);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-heading);
+  font: inherit;
+}
+
+.input {
+  grid-area: input;
+  padding: 0 var(--space-sm);
+}
+
+.input::placeholder {
+  color: var(--color-placeholder);
+}
+
+.units {
+  grid-area: units;
+  padding: 0 var(--space-sm);
+  cursor: pointer;
+}
+
+.button {
+  grid-area: button;
+  min-height: var(--control-height);
+  padding: 0 var(--space-md);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background var(--transition-ui),
+    transform var(--transition-ui);
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  background: var(--color-primary-hover);
+}
+
+.input:focus-visible,
+.units:focus-visible,
+.button:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--border-width);
+}
+
+.error {
+  grid-area: error;
+  color: var(--color-error);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 35rem) {
+  .form {
+    grid-template-areas: "input input" "error error" "button units";
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .button {
+    padding-inline: var(--space-lg);
+  }
+}
