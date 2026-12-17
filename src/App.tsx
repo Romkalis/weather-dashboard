@@ -61,9 +61,11 @@ function App() {
 
     const controller = new AbortController();
 
+    const cityQuery = query.city;
+
     async function load() {
       try {
-        const foundCity = await searchCity(query.city, controller.signal);
+        const foundCity = await searchCity(cityQuery, controller.signal);
         const foundWeather = await fetchWeather(
           foundCity.latitude,
           foundCity.longitude,
